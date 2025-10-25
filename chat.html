@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat de Troca</title>
+  <link rel="stylesheet" href="css/style.css"> <!--Global-->
+  <link rel="stylesheet" href="css/chat.css"> <!-- CSS isolado do chat -->
+  <script defer src="js/chat.js"></script>
+</head>
+<body class="chat-page">
+
+  <!-- Container da página de chat (fundo verde) -->
+  <div class="chat-page-container">
+
+<main class="chat-wrapper">
+    <!-- Janela central do chat -->
+    <div class="chat-container">
+    
+      <!-- Cabeçalho do chat -->
+      <h2 id="chatTitulo">Chat com ...</h2>
+      <p id="chatTempo">🕒 Tempo restante</p>
+
+      <!-- Mensagens -->
+      <div id="mensagens"></div>
+
+      <!-- Área de input -->
+      <div class="input-area">
+        <input type="file" id="fileInput" style="display:none;">
+        <button id="enviarArquivo">📎</button>
+        <input type="text" id="msgInput" placeholder="Escreve a tua mensagem...">
+        <button id="enviarMsg">Enviar</button>
+      </div>
+
+      <!-- Botão voltar -->
+      <button id="voltarPerfil">Voltar ao perfil</button>
+    </div>
+
+  </div>
+  <!-- Bloco de Notas -->
+  <div id="blocoNotas" class="bloco-notas">
+  <h3>🗒️ Minhas Notas</h3>
+  <div id="notasTabs" class="notas-tabs"></div>
+  <button id="novaNota" class="btn-troca">+ Nova Nota</button>
+  <textarea id="notaConteudo" placeholder="Escreve aqui..."></textarea>
+  </div>
+</main>
+  <!-- Modal de Avaliação -->
+  <div id="modalAvaliacao" class="hidden">
+    <div class="modal-content">
+      <h2>Avaliar troca com <span id="nomeOutro"></span></h2>
+
+      <div id="estrelasContainer">
+        <span class="estrela">☆</span>
+        <span class="estrela">☆</span>
+        <span class="estrela">☆</span>
+        <span class="estrela">☆</span>
+        <span class="estrela">☆</span>
+      </div>
+
+      <button id="btnFavorito" class="btn-troca">💛 Adicionar aos Favoritos</button>
+      <button id="btnFinalizarAvaliacao" class="btn-troca">Concluir</button>
+    </div>
+  </div>
+</body>
+</html>

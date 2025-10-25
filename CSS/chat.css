@@ -1,0 +1,293 @@
+/* ---------------------------
+   VARIÁVEIS DE LAYOUT
+----------------------------*/
+:root {
+  --chat-width: 65%;       /* largura base do chat */
+  --notas-width: 280px;    /* largura fixa do bloco de notas */
+  --gap: 20px;             /* distância entre chat e notas */
+  --top-offset: 100px;     /* distância do topo do viewport */
+}
+
+/* ---------------------------
+   CHAT CENTRALIZADO
+----------------------------*/
+body.chat-page {
+  background:
+    linear-gradient(rgba(117, 117, 117, 0.0), rgba(91, 91, 91, 0.581)), /* camada de escurecimento */
+    url("../img/fundo2.png") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* ---------------------------
+   WRAPPER PRINCIPAL (CHAT + NOTAS)
+----------------------------*/
+.chat-wrapper {
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex-wrap: nowrap; /* não empilha automaticamente */
+}
+
+/* ---------------------------
+   CHAT PRINCIPAL
+----------------------------*/
+.chat-container {
+  width: var(--chat-width);
+  min-width: 400px;
+  max-width: calc(100% - var(--notas-width) - var(--gap));
+  height: calc(100vh - var(--top-offset));
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: fixed;
+  top: var(--top-offset);
+  left: 50px; /* ajuste inicial */
+}
+
+/* Scroll interno das mensagens */
+#mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f4f6f8;
+}
+
+/* ---------------------------
+   INPUT DE MENSAGEM
+----------------------------*/
+.input-area, #chatInputContainer {
+  display: flex;
+  gap: 8px;
+}
+
+#msgInput {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+#msgInput:focus { border-color: #007bff; outline: none; }
+
+#enviarMsg, #enviarArquivo {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#enviarMsg:hover, #enviarArquivo:hover { background-color: #0056b3; }
+
+/* ---------------------------
+   MENSAGENS
+----------------------------*/
+.mensagem {
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.mensagem.minha {
+  background-color: #007bff;
+  color: #fff;
+  margin-left: auto;
+  text-align: right;
+}
+
+.mensagem.dele {
+  background-color: #e0e0e0;
+  color: #000;
+  margin-right: auto;
+  text-align: left;
+}
+
+.mensagem p { margin: 4px 0 0 0; white-space: pre-wrap; }
+
+/* ---------------------------
+   BLOCO DE NOTAS
+----------------------------*/
+.bloco-notas {
+  width: var(--notas-width);
+  min-width: 250px;
+  height: calc(100vh - var(--top-offset));
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: fixed;
+  top: var(--top-offset);
+  left: calc(var(--chat-width) + var(--gap) + 35px); /* ao lado do chat */
+  gap: 10px;
+}
+
+.bloco-notas h3 {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.bloco-notas textarea {
+  width: 100%;
+  flex: 1;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 0.95rem;
+  overflow-y: auto;
+}
+.notas-tabs button {
+  position: relative;
+  padding-right: 20px; /* espaço para o X */
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.notas-tabs button .fecharNota {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: #ff4444;
+  cursor: pointer;
+}
+
+
+/* ---------------------------
+   MODAL DE AVALIAÇÃO
+----------------------------*/
+#modalAvaliacao {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* camada de escurecimento */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+#modalAvaliacao.hidden {
+  display: none;
+}
+
+#modalAvaliacao .modal-content {
+  background-color: #ffffff; /* caixa branca opaca */
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+
+
+/* Estrelas de avaliação */
+#estrelasContainer .estrela {
+  font-size: 2rem;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: transform 0.2s, color 0.2s;
+}
+
+#estrelasContainer .estrela:hover {
+  transform: scale(1.2);
+  color: gold;
+}
+
+/* Botões */
+#btnFavorito, #btnFinalizarAvaliacao {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.2s;
+}
+
+#btnFavorito {
+  background-color: #ffeb3b;
+  color: #333;
+  margin-right: 10px;
+}
+
+#btnFavorito:hover {
+  background-color: #fdd835;
+  transform: scale(1.05);
+}
+
+#btnFinalizarAvaliacao {
+  background-color: #3f51b5;
+  color: #fff;
+}
+
+#btnFinalizarAvaliacao:hover {
+  background-color: #303f9f;
+  transform: scale(1.05);
+}
+
+
+
+/* ---------------------------
+   RESPONSIVIDADE
+----------------------------*/
+@media (max-width: 1200px) {
+  .chat-wrapper { flex-wrap: wrap; gap: 30px; padding: 20px; }
+
+  .chat-container {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .bloco-notas {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  #mensagens, .bloco-notas textarea { height: 300px; }
+}
+
+@media (max-width: 600px) {
+  #msgInput, #enviarMsg, #enviarArquivo { font-size: 0.9rem; padding: 8px 10px; }
+  .bloco-notas textarea { min-height: 180px; font-size: 0.9rem; }
+}

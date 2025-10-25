@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Calendário</title>
+
+  <!-- FullCalendar CSS compatível UMD -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* impede scroll */
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    /* ===== Barra superior ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      padding: 15px 20px;
+      border-bottom: 3px solid #1f337a;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .btn-voltar {
+      position: absolute;
+      left: 20px;
+      background-color: #1f337a;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-voltar:hover {
+      background-color: #2e44a3;
+    }
+
+    .top-bar h2 {
+      color: #1f337a;
+      font-size: 2em;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    /* ===== Calendário ===== */
+    #calendar {
+      position: absolute;
+      top: 80px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 1000px;
+      height: calc(100vh - 80px);
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    /* Cabeçalho do calendário */
+    .fc-toolbar.fc-header-toolbar {
+      background-color: #4a6cf7;
+      border-radius: 8px 8px 0 0;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+    }
+
+    .fc-toolbar-title {
+      color: white;
+      font-size: 1.4em;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .fc button {
+      background-color: #3a58d3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .fc button:hover {
+      background-color: #2e44a3;
+    }
+
+    /* ===== Dias da semana (Seg, Ter, Qua...) ===== */
+    .fc-col-header-cell {
+      background-color: #1f337a; /* azul escuro */
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-right: 1px solid #e0e0e0;
+      padding: 10px 0;
+    }
+
+    .fc-col-header-cell:last-child {
+      border-right: none;
+    }
+
+    /* Borda inferior sob o cabeçalho dos dias */
+    .fc-col-header {
+      border-bottom: 2px solid #4a6cf7;
+    }
+
+    @media (max-width: 800px) {
+      #calendar {
+        width: 95%;
+        height: calc(100vh - 80px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-bar">
+    <a href="Perfil.html" class="btn-voltar">Voltar</a>
+    <h2>Meu Calendário</h2>
+  </header>
+
+  <div id="calendar"></div>
+
+  <!-- FullCalendar JS compatível UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/pt.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+      const storedEvents = JSON.parse(localStorage.getItem('userEvents')) || [];
+
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'pt',
+        selectable: true,
+        editable: true,
+        events: storedEvents,
+        height: '100%',
+        headerToolbar: {
+          left: 'prev,next',
+          center: 'title',
+          right: ''
+        },
+        dateClick: function(info) {
+          const titulo = prompt("Adicionar evento em " + info.dateStr + ":");
+          if (titulo) {
+            const newEvent = { title: titulo, start: info.dateStr };
+            calendar.addEvent(newEvent);
+            storedEvents.push(newEvent);
+            localStorage.setItem('userEvents', JSON.stringify(storedEvents));
+          }
+        },
+        eventClick: function(info) {
+          if (confirm(`Remover evento "${info.event.title}"?`)) {
+            info.event.remove();
+            const updated = storedEvents.filter(
+              e => e.title !== info.event.title || e.start !== info.event.startStr
+            );
+            localStorage.setItem('userEvents', JSON.stringify(updated));
+          }
+        }
+      });
+
+      calendar.render();
+    });
+  </script>
+</body>
+</html>

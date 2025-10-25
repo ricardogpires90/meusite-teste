@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registo — Troca de Conhecimentos</title>
+    <link rel="stylesheet" href="css/style.css"> <!--Global-->
+  <link rel="stylesheet" href="css/registro.css"> <!-- CSS isolado do chat -->
+</head>
+<body class="registro-page">
+ <!-- Menu de navegação fixo -->
+<nav class="navbar">
+  <div class="nav-container">
+    <h1 class="logo">Troca<span>+</span></h1>
+
+    <!-- Botão hambúrguer (só visível no telemóvel) -->
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <!-- Lista de links -->
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+    </ul>
+  </div>
+</nav>
+  
+
+  <main>
+    <header>
+    <h2>Registo</h2>
+  <link rel="stylesheet" href="css/style.css">
+
+  </header>
+  <form action="#" method="post" id="formRegistro">
+    <!-- Nickname -->
+    <label for="nickname">Nickname (obrigatório)</label><br>
+    <input type="text" id="nickname" name="nickname" required placeholder="Ex: joaotx" maxlength="20"><br><br>
+
+    <!-- Email (não visível publicamente) -->
+    <label for="email">Email (Não fica visivel no perfil, para notificações futuras)</label><br>
+    <input type="email" id="email" name="email" placeholder="exemplo@escola.pt"><br><br>
+    
+    <!-- Password -->
+    <label for="password">Password (obrigatório)</label><br>
+    <input type="text" id="password" name="password" required placeholder="Pelo menos 8 caracters" maxlength="20"><br><br>
+    
+    <!-- Sexo -->
+    <label for="sexo">Sexo:</label><br>
+    <select id="sexo" name="sexo">
+      <option value="indefinido" selected>Não quer dizer</option>
+      <option value="masculino">Masculino</option>
+      <option value="feminino">Feminino</option>
+      <option value="outro">Outro</option>
+    </select><br><br>
+
+    <!-- Ensina -->
+    <label for="ensina">Habilidades que posso ensinar (separa por vírgula)</label><br>
+    <textarea id="ensina" name="ensina" rows="3" placeholder="Matemática, Física, Redação"></textarea><br><br>
+
+    <!-- Aprende -->
+    <label for="aprende">Habilidades que quero aprender (separa por vírgula)</label><br>
+    <textarea id="aprende" name="aprende" rows="3" placeholder="Inglês, Programação"></textarea><br><br>
+
+    <button type="submit">Guardar</button>
+  </form>
+</main>
+
+
+  <footer>
+    <p>Nota: Este formulário ainda não envia para servidor; é apenas HTML.</p>
+  </footer>
+  <script src="js/app.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>

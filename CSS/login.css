@@ -1,0 +1,57 @@
+body.login-page {
+ background: 
+    linear-gradient(rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.4)), /* camada de escurecimento */
+    url("../img/fundo2.png") no-repeat center center fixed;
+  display: flex;
+  flex-direction: column;   /* empilha main e footer */
+  align-items: center;      /* centraliza horizontalmente */
+  min-height: 100vh;        /* ocupa toda a altura da tela */
+  margin: 0;
+}
+
+main {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+
+  /* centraliza verticalmente dentro do espaço disponível */
+  margin: auto 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 10px;
+}
+
+p a {
+  color: #00796b;
+  font-weight: bold;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #009688;
+  color: white;
+  margin-top: auto;   /* empurra o footer para baixo */
+}

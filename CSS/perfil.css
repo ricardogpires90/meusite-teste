@@ -1,0 +1,358 @@
+/* ---------------------------
+   ESTILO GERAL DO PERFIL
+----------------------------*/
+body.perfil-page {
+  background: 
+    linear-gradient(rgba(117, 117, 117, 0.0), rgba(91, 91, 91, 0.581)), /* camada de escurecimento */
+    url("../img/fundo2.png") no-repeat center center fixed;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Container principal do perfil */
+#perfilContainer {
+  max-width: 650px;  /* largura da "caixa" central */
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* Header do perfil com notificações e chat à direita */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  padding: 0 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+/* Container para notificações e chat */
+header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Ícones da navbar (chat e notificações) */
+.navbar .notif-btn {
+  position: relative;
+  font-size: 1.6rem;
+  color: white;
+  background-color: #3f51b5; /* fundo azul do ícone */
+  border: 2px solid #fff;    /* contorno branco */
+  border-radius: 50%;         /* deixa circular */
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Efeito hover */
+.navbar .notif-btn:hover {
+  background-color: #303f9f; /* escurece ao passar o mouse */
+  transform: scale(1.1);
+}
+
+/* Contador de notificações */
+.notif-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff5252;
+  color: white;
+  font-size: 0.8rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+}
+
+/* Botões de notificações e chat */
+.notif-container, .chat-nav-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notif-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Dropdowns de notificações e chat */
+.notif-dropdown {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  width: 260px;
+  background: #fff;
+  color: #333;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 10px;
+  z-index: 100;
+}
+
+.notif-dropdown.hidden {
+  display: none;
+}
+/* ===== Ícone Definições ===== */
+.settings-container {
+  display: inline-block;
+  position: relative;
+  margin-left: 0px;
+}
+
+.settings-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #3f47b5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.settings-btn:hover {
+  background-color: #3f47b5;
+}
+
+.settings-label {
+  font-size: 0.9em;
+}
+
+
+/* ---------------------------
+   FAVORITOS FLUTUANTES
+----------------------------*/
+#favoritosSection {
+  position: fixed;
+  top: 150px; /* abaixo do header */
+  right: 20px;
+  width: 250px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#favoritosSection h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.favoritos-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* ---------------------------
+   bloco de notas FLUTUANTES
+----------------------------*/
+#bloconotasSection {
+  position: fixed;
+  top: 150px; /* abaixo do header */
+  left: 20px;
+  width: 250px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#bloconotasSection h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.bloconotas-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* ---------------------------
+   MODAL DE AVATAR
+----------------------------*/
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Grid de avatars centralizado */
+.avatar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ---------------------------
+   RESPONSIVO
+----------------------------*/
+@media (max-width: 900px) {
+  /* Favoritos ficam abaixo do perfil */
+  #favoritosSection {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  /* Header empilha os elementos verticalmente */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+.user-greeting {
+  display: flex;
+  justify-content: flex-end; /* empurra para a direita */
+  font-weight: bold;
+  margin-bottom: 20px; /* espaço embaixo */
+  gap: 10px;
+}
+
+.user-greeting a {
+  color: #3f51b5;
+  text-decoration: none;
+}
+
+.user-greeting a:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------------*/
+#calendarioSection {
+  position: absolute; /* ou fixed se quiser sempre visível */
+  top: 15px;
+  left: 300px; /* ajusta conforme o bloco de notas */
+  z-index: 100;
+}
+
+.calendario-btn {
+  display: inline-block;
+  background: #4a6cf7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.3;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: 0.2s;
+}
+
+.calendario-btn:hover {
+  background: #3a58d3;
+}
+
+.titulo-calendario {
+  font-size: 0.9rem;
+  display: block;
+}
+
+.data-calendario {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  display: block;
+}
+/* --- Status do utilizador --- */
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.status-online { background-color: #4CAF50; }   /* verde */
+.status-away { background-color: #FFA500; }     /* laranja */
+.status-offline { background-color: #999; }     /* cinzento */
+
+#perfilStatus {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9em;
+  background-color: #fff;
+  cursor: pointer;
+  margin-left: 4px;
+  appearance: auto; /* garante que a seta padrão aparece */
+  width: auto;
+}
+.user-greeting {
+  position: fixed;
+  top: 60px; /* ajusta conforme a altura da navbar */
+  right: 30px;
+  text-align: right;
+  padding: 10px 20px;
+  font-weight: bold;
+  color: #333;
+  background: none;
+  z-index: 900;
+}
+
+.user-greeting a {
+  color: #3f51b5;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.user-greeting a:hover {
+  text-decoration: underline;
+}
+
+

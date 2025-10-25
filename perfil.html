@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css"> <!--Global-->
+  <link rel="stylesheet" href="css/perfil.css"> <!-- CSS isolado do chat -->
+  <title>Meu Perfil</title>
+</head>
+
+<body class="perfil-page">
+
+  <!-- Navbar Global -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Troca<span>+</span></h1>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="users.html">Propostas</a></li>
+        <li><a href="rank.html">Ranking</a></li>
+      </ul>
+
+      <!-- Ícones à direita -->
+      <div class="header-right">
+        <div class="settings-container" id="settings-container">
+          <a href="definiçoes.html" class="settings-btn">⚙️<span class="settings-label">Definições</span></a>
+        </div>
+
+        <div class="notif-container" id="notifContainer">
+          <button id="notifBtn" class="notif-btn">🔔 <span id="notifCount" class="notif-count">0</span></button>
+          <div id="notifDropdown" class="notif-dropdown hidden">
+            <h4>Propostas Recebidas</h4>
+            <ul id="notifList"></ul>
+            <p id="notifEmpty" class="notif-empty">Sem novas propostas.</p>
+          </div>
+        </div>
+
+        <div class="chat-nav-container" id="chatNavContainer">
+          <button id="chatBtn" class="notif-btn">💬 <span id="chatCount" class="notif-count">0</span></button>
+          <div id="chatDropdown" class="notif-dropdown hidden">
+            <h4>Conversas Ativas</h4>
+            <ul id="chatList"></ul>
+            <p id="chatEmpty" class="notif-empty">Nenhuma conversa activa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo do Perfil -->
+  <header>
+    <h1>Meu Perfil</h1>
+  </header>
+ <!-- Saudação do utilizador -->
+<div id="userGreeting" class="user-greeting"></div>
+
+  <main>
+    <div id="perfilContainer" class="card">
+      <img id="perfilImagem" src="img/avatars/default-avatar.png" alt="Avatar" width="120" style="border-radius:8px;border:1px solid #ddd;">
+      <h2 id="perfilNickname">Nickname</h2>
+      <p><strong>Email:</strong> <span id="perfilEmail"></span></p>
+      <p><strong>Status:</strong> 
+        <span id="statusIndicator" class="status-indicator"></span>
+        <select id="perfilStatus">
+          <option value="online">🟢 Online</option>
+          <option value="away">🟠 Ausente</option>
+          <option value="offline">⚫ Offline</option>
+        </select>
+      </p>
+      <p><strong>Sexo:</strong> <span id="perfilSexo"></span></p>
+      <p><strong>Ano Escolar / Curso:</strong> <span id="perfilCurso">—</span></p>
+      <p><strong>Saldo de Coins:</strong> <span id="perfilCoins">0</span> 🪙</p>
+      <p><strong>Trocas realizadas:</strong> <span id="perfilTrocas">0</span></p>
+      <p><strong>Média de avaliações:</strong> <span id="perfilAvaliacao">0</span> ⭐</p>
+
+      <hr style="margin:18px 0;">
+
+      <form id="formPerfil">
+        <h3>Editar capacidades</h3>
+        <label>Ensina (separa por vírgula):</label>
+        <input type="text" id="inputEnsina" placeholder="Ex: Matemática, Física">
+        <label>Quer aprender (separa por vírgula):</label>
+        <input type="text" id="inputAprende" placeholder="Ex: Inglês, Programação">
+        <button type="submit" class="btn-troca">Guardar alterações</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Seções adicionais -->
+  <section id="favoritosSection" class="perfil-section">
+    <h2>⭐ Utilizadores Favoritos </h2>
+    <ul id="favoritosList" class="favoritos-list"></ul>
+    <p id="favoritosVazio" style="color:#777;">Ainda não adicionaste nenhum amigo.</p>
+  </section>
+
+  <section id="bloconotasSection" class="perfil-section">
+    <div id="blocoNotas" class="bloco-notas">
+      <h3>🗒️ Minhas Notas</h3>
+      <div id="notasTabs" class="notas-tabs"></div>
+      <button id="novaNota" class="btn-troca">+ Nova Nota</button>
+      <textarea id="notaConteudo" placeholder="Escreve aqui..."></textarea>
+    </div>
+
+    <section id="calendarioSection" class="perfil-section">
+      <button id="toggleCalendarioBtn" class="btn-troca calendario-btn">
+        📅<br>
+        <span class="titulo-calendario">Meu Calendário</span><br>
+        <span id="dataHoje" class="data-calendario"></span>
+      </button>
+      <div id="calendarContainer" class="calendar-container hidden">
+        <div id="calendar"></div>
+      </div>
+    </section>
+  </section>
+
+  <footer>
+    <p>Desenvolvido com 💡 por RicardoPires</p> 
+  </footer>
+
+  <!-- Script principal -->
+  <script src="js/perfil.js"></script>
+  <script>
+    // Função para atualizar dados do utilizador
+    function updateUserData(user) {
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const idx = users.findIndex(u => u.email === user.email);
+      if (idx !== -1) users[idx] = user;
+      else users.push(user);
+      localStorage.setItem("users", JSON.stringify(users));
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (!loggedInUser) {
+        alert("Precisas estar logado para ver o perfil.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Preencher dados
+      const perfilImagem = document.getElementById("perfilImagem");
+      const perfilNickname = document.getElementById("perfilNickname");
+      const perfilEmail = document.getElementById("perfilEmail");
+      const perfilSexo = document.getElementById("perfilSexo");
+      const perfilCurso = document.getElementById("perfilCurso");
+      const perfilCoins = document.getElementById("perfilCoins");
+      const perfilTrocas = document.getElementById("perfilTrocas");
+      const perfilAvaliacao = document.getElementById("perfilAvaliacao");
+      const perfilContainer = document.getElementById("perfilContainer");
+      const perfilStatus = document.getElementById("perfilStatus");
+      const statusIndicator = document.getElementById("statusIndicator");
+      const inputEnsina = document.getElementById("inputEnsina");
+      const inputAprende = document.getElementById("inputAprende");
+
+      perfilNickname.textContent = loggedInUser.nickname || "Nickname";
+      perfilEmail.textContent = loggedInUser.email || "—";
+      perfilSexo.textContent = loggedInUser.sexo || "—";
+      perfilCurso.textContent = loggedInUser.curso || "—";
+      perfilImagem.src = loggedInUser.avatar || "img/default-avatar.png";
+      perfilCoins.textContent = loggedInUser.coins ?? 0;
+      perfilTrocas.textContent = loggedInUser.trocasEnsina ?? 0;
+      perfilAvaliacao.textContent = loggedInUser.mediaAvaliacoes ?? "0";
+
+      if (loggedInUser.cardColor) perfilContainer.style.backgroundColor = loggedInUser.cardColor;
+      if (loggedInUser.textColor) perfilContainer.style.color = loggedInUser.textColor;
+      if (loggedInUser.cardShape) perfilContainer.style.borderRadius = loggedInUser.cardShape;
+
+      if (!loggedInUser.status) loggedInUser.status = "online";
+      perfilStatus.value = loggedInUser.status;
+
+      function updateStatusIndicator(status) {
+        statusIndicator.className = "status-indicator";
+        if (status === "online") statusIndicator.classList.add("status-online");
+        else if (status === "away") statusIndicator.classList.add("status-away");
+        else statusIndicator.classList.add("status-offline");
+      }
+      updateStatusIndicator(loggedInUser.status);
+
+      perfilStatus.addEventListener("change", () => {
+        loggedInUser.status = perfilStatus.value;
+        updateUserData(loggedInUser);
+        updateStatusIndicator(loggedInUser.status);
+      });
+
+      // Capacidades
+      inputEnsina.value = loggedInUser.ensina || "";
+      inputAprende.value = loggedInUser.aprende || "";
+
+      document.getElementById("formPerfil").addEventListener("submit", e => {
+        e.preventDefault();
+        loggedInUser.ensina = inputEnsina.value.trim();
+        loggedInUser.aprende = inputAprende.value.trim();
+        updateUserData(loggedInUser);
+        alert("Capacidades atualizadas com sucesso! ✅");
+      });
+
+      // Logout seguro
+      window.setOffline = function() {
+        loggedInUser.status = "offline";
+        updateUserData(loggedInUser);
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "index.html";
+      };
+
+      // Login automático online
+      window.setOnline = function() {
+        loggedInUser.status = "online";
+        updateUserData(loggedInUser);
+      };
+    });
+  </script>
+<!-- Botão de resetar notificações e chats (apenas para testes) -->
+<button id="resetarTudoBtn" style="margin:10px; padding:6px 12px; background:#ff4444; color:#fff; border:none; border-radius:6px; cursor:pointer;">
+  🔄 Resetar Notificações e Chats
+</button>
+
+<script>
+document.getElementById("resetarTudoBtn").addEventListener("click", () => {
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  if (!loggedInUser) {
+    alert("Necessita estar logado para resetar dados.");
+    return;
+  }
+
+  // Apagar todas as notificações
+  localStorage.removeItem("propostasRecebidas");
+
+  // Apagar chats do usuário
+  localStorage.removeItem(`chats_${loggedInUser.email}`);
+
+  // Limpar chat ativo
+  localStorage.removeItem("chatActiveWith");
+
+  alert("✅ Notificações e chats apagados! Agora pode testar do zero.");
+  
+  // Opcional: atualizar visual do perfil
+  window.location.reload();
+});
+</script>
+
+</body>
+</html>

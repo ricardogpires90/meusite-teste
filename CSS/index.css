@@ -1,0 +1,130 @@
+body.index-page {
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), /* camada de escurecimento */
+    url("../img/fundo.png") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+main {
+  margin-top: 35px;
+  text-align: center;
+}
+
+main nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+main nav ul li a {
+  padding: 12px 20px;
+  background-color: #00796b;
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+main nav ul li a:hover {
+  background-color: #004d40;
+}
+
+section {
+  margin: 10px 0;
+  max-width: 1500px;
+}
+/* ---------------------------
+   LOGIN NO TOPO (Home)
+----------------------------*/
+.top-botoes {
+  position: fixed;         /* fica fixo no topo da página */
+  top: 70px;               /* abaixo da navbar */
+  right: 20px;             /* distância do canto direito */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;   /* conteúdo alinhado à direita */
+  gap: 5px;
+  z-index: 1000;
+}
+
+
+.login-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.user-greeting .btn-troca {
+  display: inline-block;
+  background-color: #3f51b5;
+  color: white;
+  font-size: 1.00rem;        /* letras maiores */
+  font-weight: 600;
+  padding: 10px 22px;        /* mais espaçamento */
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.user-greeting .btn-troca:hover {
+  background-color: #2e3aa0; /* tom mais escuro ao hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.login-box .link-registo {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.login-box .link-registo a {
+  color: #ffeb3b;
+  text-decoration: underline;
+}
+
+.login-box .link-registo a:hover {
+  color: #fff;
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  
+}
+
+
+  .user-greeting {
+  position: fixed;
+  top: 60px;
+  right: 0;
+  width: 100%;
+  text-align: right;
+  padding: 10px 30px; /* <- corrigido (tinha "10x") */
+  font-weight: bold;
+  color: #8d8c8c;
+  background: none;
+  backdrop-filter: none;
+  z-index: 900;
+  box-shadow: none;
+}
+
+.user-greeting a {
+  color: #3246b6;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 6px;
+}
+
+.user-greeting a:hover {
+  text-decoration: underline;
+}

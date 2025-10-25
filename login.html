@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Troca de Conhecimentos</title>
+    <link rel="stylesheet" href="css/style.css"> <!--Global-->
+    <link rel="stylesheet" href="css/login.css"> <!-- CSS isolado do chat -->
+</head>
+<body class="login-page">
+
+  <!-- Menu de navegação fixo -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Troca<span>+</span></h1>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Início</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <h2>Login</h2>
+    <form id="formLogin">
+      <label for="nickname">Nickname</label>
+      <input type="text" id="nickname" name="nickname" required placeholder="Ex: joao123">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="exemplo@escola.pt">
+
+      <button type="submit">Entrar</button>
+    </form>
+    <p>Não tens conta? <a href="registro.html">Regista-te aqui</a></p>
+  </main>
+
+  <footer>
+    <p>Desenvolvido com 💡 por RicardoPires</p>
+  </footer>
+
+  <script src="js/login.js"></script>
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  </script>
+</body>
+</html>

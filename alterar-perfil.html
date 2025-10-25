@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Alterar Perfil</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+    }
+
+    .card-editar {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f337a;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    button {
+      background-color: #1f337a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #2e44a3;
+    }
+
+    /* Avatares */
+    .avatar-current {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .avatar-current img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .avatar-grid img {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .avatar-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    .avatar-grid img.selected {
+      border-color: #1f337a;
+    }
+
+    /* Modal simples */
+    .modal {
+      display: none;
+      position: fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+    }
+
+    .close-modal {
+      float: right;
+      cursor: pointer;
+      font-weight: bold;
+      color: #888;
+    }
+
+    .card-preview {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .preview-color {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .shape-option {
+      padding: 6px 12px;
+      background: #e5e5e5;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .shape-option.selected {
+      background-color: #1f337a;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="card-editar">
+      <h1>Alterar Perfil</h1>
+
+      <!-- Avatar Atual + Botão -->
+      <label>Avatar atual:</label>
+      <div class="avatar-current">
+        <img id="currentAvatar" src="img/avatars/default-avatar.png" alt="Avatar Atual">
+        <button type="button" id="btnChangeAvatar">Alterar Avatar</button>
+      </div>
+
+      <!-- Modal de seleção de avatar -->
+      <div class="modal" id="avatarModal">
+        <div class="modal-content">
+          <span class="close-modal" id="closeModal">&times;</span>
+          <h3>Escolher Avatar</h3>
+          <div class="avatar-grid" id="avatarGrid"></div>
+        </div>
+      </div>
+
+      <!-- Nickname -->
+      <label for="newNickname">Nickname:</label>
+      <input type="text" id="newNickname" placeholder="Novo nickname">
+
+      <!-- Alterar Password -->
+      <label>Alterar Password:</label>
+      <input type="password" id="newPassword" placeholder="Nova password">
+      <input type="password" id="confirmPassword" placeholder="Confirmar nova password">
+
+      <!-- Sexo -->
+      <label>Sexo:</label>
+      <select id="newSexo">
+        <option value="">Selecionar...</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Feminino">Feminino</option>
+        <option value="Indefinido">Indefinido</option>
+        <option value="Não quer dizer">Não quer dizer</option>
+      </select>
+
+      <!-- Ano Escolar / Curso -->
+      <label for="newCurso">Ano Escolar / Curso:</label>
+      <input type="text" id="newCurso" placeholder="Ex: 12º Ano / Engenharia Informática">
+
+      <!-- Personalização -->
+      <h3 style="margin-top:25px;">Personalizar Cartão de Perfil</h3>
+
+      <p>Cor de fundo:</p>
+      <div class="preview-color">
+        <input type="color" id="customBgColor" value="#ffffff">
+      </div>
+
+      <p>Cor do texto:</p>
+      <div class="preview-color">
+        <input type="color" id="customTextColor" value="#000000">
+      </div>
+
+      <p>Forma do cartão:</p>
+      <div class="preview-shapes">
+        <span class="shape-option selected" data-shape="8px">Retangular</span>
+        <span class="shape-option" data-shape="16px">Arredondado</span>
+        <span class="shape-option" data-shape="30px">Circular</span>
+      </div>
+
+      <!-- Pré-visualização -->
+      <div class="card-preview" id="cardPreview">
+        <h3 id="previewName">Nickname</h3>
+        <p id="previewSexo">Sexo: -</p>
+        <p id="previewCurso">Curso: -</p>
+      </div>
+
+      <button id="saveChanges">Guardar Alterações</button>
+    </div>
+  </main>
+
+  <script>
+  // ---------- Carregar usuário atual ----------
+  let user = JSON.parse(localStorage.getItem("loggedInUser")) || {};
+
+  const currentAvatar = document.getElementById("currentAvatar");
+  const newNickname = document.getElementById("newNickname");
+  const newSexo = document.getElementById("newSexo");
+  const newCurso = document.getElementById("newCurso");
+
+  const bgColorPicker = document.getElementById("customBgColor");
+  const textColorPicker = document.getElementById("customTextColor");
+  const cardPreview = document.getElementById("cardPreview");
+
+  // Carregar valores iniciais
+  currentAvatar.src = user.avatar || "img/avatars/default-avatar.png";
+  newNickname.value = user.nickname || "";
+  newSexo.value = user.sexo || "";
+  newCurso.value = user.curso || "";
+  if (user.cardColor) { bgColorPicker.value = user.cardColor; cardPreview.style.backgroundColor = user.cardColor; }
+  if (user.textColor) { textColorPicker.value = user.textColor; cardPreview.style.color = user.textColor; }
+  if (user.cardShape) {
+    cardPreview.style.borderRadius = user.cardShape;
+    document.querySelectorAll(".shape-option").forEach(s => s.classList.toggle("selected", s.dataset.shape === user.cardShape));
+  }
+
+  // ---------- Modal Avatar ----------
+  const avatarModal = document.getElementById("avatarModal");
+  const btnChangeAvatar = document.getElementById("btnChangeAvatar");
+  const closeModal = document.getElementById("closeModal");
+  const avatarGrid = document.getElementById("avatarGrid");
+
+  const availableAvatars = [
+    "img/avatars/avatar1.png",
+    "img/avatars/avatar2.png",
+    "img/avatars/avatar3.png",
+    "img/avatars/avatar4.png",
+    "img/avatars/avatar5.png",
+    "img/avatars/default-avatar.png"
+  ];
+
+  function loadAvatars() {
+    avatarGrid.innerHTML = "";
+    availableAvatars.forEach(src => {
+      const img = document.createElement("img");
+      img.src = src;
+      if (user.avatar === src) img.classList.add("selected");
+      img.addEventListener("click", () => {
+        document.querySelectorAll(".avatar-grid img").forEach(i => i.classList.remove("selected"));
+        img.classList.add("selected");
+        currentAvatar.src = img.src;
+        avatarModal.style.display = "none";
+      });
+      avatarGrid.appendChild(img);
+    });
+  }
+
+  btnChangeAvatar.addEventListener("click", () => { loadAvatars(); avatarModal.style.display = "flex"; });
+  closeModal.addEventListener("click", () => avatarModal.style.display = "none");
+  window.addEventListener("click", e => { if (e.target === avatarModal) avatarModal.style.display = "none"; });
+
+  // ---------- Pré-visualização ----------
+  const previewName = document.getElementById("previewName");
+  const previewSexo = document.getElementById("previewSexo");
+  const previewCurso = document.getElementById("previewCurso");
+
+  bgColorPicker.addEventListener("input", () => cardPreview.style.backgroundColor = bgColorPicker.value);
+  textColorPicker.addEventListener("input", () => cardPreview.style.color = textColorPicker.value);
+  newNickname.addEventListener("input", e => previewName.textContent = e.target.value);
+  newSexo.addEventListener("change", e => previewSexo.textContent = "Sexo: " + e.target.value);
+  newCurso.addEventListener("input", e => previewCurso.textContent = "Curso: " + e.target.value);
+
+  document.querySelectorAll(".shape-option").forEach(shape => {
+    shape.addEventListener("click", () => {
+      document.querySelectorAll(".shape-option").forEach(s => s.classList.remove("selected"));
+      shape.classList.add("selected");
+      cardPreview.style.borderRadius = shape.dataset.shape;
+    });
+  });
+
+  // ---------- Guardar alterações ----------
+  document.getElementById("saveChanges").addEventListener("click", () => {
+    const selectedAvatar = document.querySelector(".avatar-grid img.selected")?.src;
+    const nickname = newNickname.value.trim();
+    const newPass = document.getElementById("newPassword").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
+    const sexo = newSexo.value;
+    const curso = newCurso.value.trim();
+    const cardShape = document.querySelector(".shape-option.selected")?.dataset.shape || "8px";
+
+    if (newPass && newPass !== confirmPass) { alert("As passwords não coincidem!"); return; }
+
+    if (nickname) user.nickname = nickname;
+    if (sexo) user.sexo = sexo;
+    if (curso) user.curso = curso;
+    if (selectedAvatar) user.avatar = selectedAvatar;
+    if (newPass) user.password = newPass;
+    user.cardColor = bgColorPicker.value;
+    user.textColor = textColorPicker.value;
+    user.cardShape = cardShape;
+
+    // ---------- SALVAR NO LOCALSTORAGE ----------
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const idx = users.findIndex(u => u.email === user.email);
+    if (idx !== -1) users[idx] = user;
+    else users.push(user);
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+    alert("Perfil atualizado com sucesso!");
+    window.location.href = "perfil.html";
+  });
+</script>

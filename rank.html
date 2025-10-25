@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ranking — Troca de Conhecimentos</title>
+    <link rel="stylesheet" href="css/style.css"> <!--Global-->
+  <link rel="stylesheet" href="css/rank.css"> <!-- CSS isolado do chat -->
+</head>
+<body class="rank-page">
+
+
+  <div id="userStatus" class="user-status"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Troca<span>+</span></h1>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="users.html">Propostas</a></li>
+      <li><a href="perfil.html">Meu Perfil</a></li>
+    </ul>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Ranking de Utilizadores</h1>
+    <p>Os melhores em cada categoria</p>
+  </header>
+
+  <main>
+    <section id="rankEnsina">
+      <h2>Mais ajudaram (Ensina)</h2>
+      <ol id="listaEnsina"></ol>
+      <p id="posicaoEnsina"></p>
+    </section>
+
+    <section id="rankAprende">
+      <h2>Mais foram ajudados (Aprende)</h2>
+      <ol id="listaAprende"></ol>
+      <p id="posicaoAprende"></p>
+    </section>
+
+    <section id="rankAvaliacao">
+      <h2>Melhor média de avaliações</h2>
+      <ol id="listaAvaliacao"></ol>
+      <p id="posicaoAvaliacao"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desenvolvido com 💡 por RicardoPires</p>
+  </footer>
+
+  <script src="js/rank.js"></script>
+  <script src="js/userStatus.js"></script>
+</body>
+</html>

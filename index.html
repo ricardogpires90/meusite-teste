@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troca de Conhecimentos — Home</title>
+  <link rel="stylesheet" href="css/style.css"> <!--Global-->
+  <link rel="stylesheet" href="css/index.css"> <!-- CSS isolado do chat -->
+
+</head>
+
+
+<body class="index-page">
+  <div class="user-greeting" id="loginBox"></div>
+
+
+
+  <div id="userStatus" class="user-status"></div>
+
+  <!-- Menu de navegação fixo -->
+<nav class="navbar">
+  <div class="nav-container">
+    <h1 class="logo">Troca<span>+</span></h1>
+  </div>
+</nav>
+<header>
+    <h1>Troca de Conhecimentos</h1>
+    <p>Troca os teus conhecimentos com outros alunos, seja para um trabalho, estudar para testes ou um simples trabalho de casa</p>
+  <p>Não troques dados pessoais, nem localização, a tua segurança está em jogo</p>
+  <p>No final de cada troca avalias e és avaliado como feedback para outros utilizadores</p>
+    <p> Este projeto é a fase inicial de um projeto diferente e que será uma mais valia no futuro</p>
+  </header>
+
+  <!-- Área principal com botões para navegação -->
+  <main>
+    <section>
+      <!-- Links para as outras páginas do projeto -->
+      <nav>
+        <ul>
+          <li><a href="users.html" class="btn-troca">Ver Propostas de outros utilizadores</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section>
+      <h2>Como funciona</h2>
+      <ol>
+        <li>Regista-te com um apelido.</li>
+        <li>Indica o que sabes ensinar e o que queres aprender.</li>
+        <li>Procura outros alunos e solicita trocas.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+  <p>Projeto de exemplo — plataforma de trocas entre alunos</p>
+  <p>Desenvolvido com 💡 por RicardoPires</p>
+  </footer>
+ <script src="js/app.js"></script>
+ <script src="js/userStatus.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const loginBox = document.getElementById("loginBox");
+
+  if (!loginBox) {
+    console.error("⚠️ Elemento #loginBox não encontrado!");
+    return;
+  }
+
+  let user = null;
+  try {
+    user = JSON.parse(localStorage.getItem("loggedInUser"));
+  } catch (err) {
+    console.warn("Erro ao ler loggedInUser:", err);
+    user = null;
+  }
+
+  if (!user || !user.email) {
+    // 🔸 Sem login → mostra botão Entrar + registo
+    loginBox.innerHTML = `
+      <a href="login.html" class="btn-troca">Entrar</a>
+      <span class="link-registo">
+        Ainda não tens conta? <a href="registro.html">Regista-te aqui</a>
+      </span>
+    `;
+    return;
+  }
+
+  // 🔹 Com login → saudação + perfil + sair
+  loginBox.innerHTML = `
+    Olá <strong>${user.nickname || user.email}</strong>!
+    <a href="perfil.html">Perfil</a> |
+    <a href="#" id="logoutLink">Sair</a>
+  `;
+
+  // Botão sair
+  document.getElementById("logoutLink").addEventListener("click", e => {
+    e.preventDefault();
+
+    // Atualiza status para offline antes de sair
+    const current = JSON.parse(localStorage.getItem("loggedInUser")) || {};
+    current.status = "offline";
+    localStorage.setItem("loggedInUser", JSON.stringify(current));
+
+    // Remove sessão
+    localStorage.removeItem("loggedInUser");
+
+    // Recarrega página
+    window.location.reload();
+  });
+});
+</script>
+
+
+</body>
+</html>

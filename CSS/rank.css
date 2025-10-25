@@ -1,0 +1,85 @@
+/* Container das três colunas */
+main {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+section {
+  background: #afd7fa; /* fundo azul suave */
+  border-radius: 12px;
+  padding: 15px;
+  flex: 1 1 30%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Título da seção */
+section h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #1a1aff;
+}
+
+/* Lista de ranking */
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Itens da lista */
+ol li {
+  position: relative;
+  margin: 10px 0;
+  padding: 10px 10px 10px 50px;
+  border-radius: 8px;
+  background: #cfe5f9;
+  color: #0033cc; /* texto azul */
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+ol li:hover {
+  transform: scale(1.03);
+}
+
+/* Estilo dos 3 primeiros com tamanhos graduais e estrelas */
+ol li:nth-child(1) {
+  font-size: 1.3em;
+  background: #fbfbfb; /* leve dourado */
+}
+
+ol li:nth-child(2) {
+  font-size: 1.15em;
+  background: #fcfcfc; /* prata */
+}
+
+ol li:nth-child(3) {
+  font-size: 1.05em;
+  background: #faf9f8; /* bronze */
+}
+
+/* Estrela atrás do nome para os 3 primeiros */
+ol li:nth-child(1)::before,
+ol li:nth-child(2)::before,
+ol li:nth-child(3)::before {
+  content: "★";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5em;
+}
+
+ol li:nth-child(1)::before { color: gold; }
+ol li:nth-child(2)::before { color: silver; }
+ol li:nth-child(3)::before { color: #cd7f32; }
+
+/* Lugar do usuário após o nome (automaticamente azul) */
+ol li span.lugar {
+  margin-left: 8px;
+  color: #0066ff;
+  font-weight: normal;
+}

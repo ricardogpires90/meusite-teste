@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Definições do Utilizador</title>
+  <link rel="stylesheet" href="css/style.css"> <!-- Global se já tiveres -->
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      background: #f4f4f4;
+      overflow-x: hidden;
+    }
+
+    /* ===== Barra superior ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      padding: 15px 20px;
+      border-bottom: 3px solid #1f337a;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .btn-voltar {
+      position: absolute;
+      left: 20px;
+      background-color: #1f337a;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-voltar:hover {
+      background-color: #2e44a3;
+    }
+
+    .top-bar h2 {
+      color: #1f337a;
+      font-size: 2em;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    /* ===== Conteúdo principal ===== */
+    .content {
+      margin-top: 100px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      color: #1f337a;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.95em;
+      margin-bottom: 20px;
+    }
+
+    .card button {
+      background-color: #1f337a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background-color: #2e44a3;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-bar">
+    <a href="Perfil.html" class="btn-voltar">Voltar</a>
+    <h2>Definições</h2>
+  </header>
+
+  <main class="content">
+
+    <!-- Alterar Perfil -->
+    <div class="card">
+      <h3>Alterar Perfil</h3>
+      <p>Atualiza o teu nome, foto ou palavra-passe da conta.</p>
+      <button onclick="window.location.href='alterar-perfil.html'">Gerir Perfil</button>
+    </div>
+
+    <!-- Coins e Pagamentos -->
+    <div class="card">
+      <h3>Coins & Pagamentos</h3>
+      <p>Carrega a tua conta com coins usando dinheiro real.</p>
+      <button onclick="window.location.href='coins.html'">Aceder</button>
+    </div>
+
+    <!-- Reclamações -->
+    <div class="card">
+      <h3>Reclamações</h3>
+      <p>Regista uma reclamação diretamente à equipa de suporte.</p>
+      <button onclick="window.location.href='reclamacoes.html'">Abrir</button>
+    </div>
+
+    <!-- Reportar Bug -->
+    <div class="card">
+      <h3>Reportar Bug</h3>
+      <p>Envia um relatório de erro ou problema encontrado.</p>
+      <button onclick="window.location.href='bugs.html'">Reportar</button>
+    </div>
+
+    <!-- Sugestões -->
+    <div class="card">
+      <h3>Sugestões</h3>
+      <p>Partilha ideias para melhorar a tua experiência.</p>
+      <button onclick="window.location.href='sugestoes.html'">Enviar</button>
+    </div>
+
+    <!-- Preferências Gerais -->
+    <div class="card">
+      <h3>Preferências</h3>
+      <p>Define o idioma, tema e notificações da tua conta.</p>
+      <button onclick="window.location.href='preferencias.html'">Abrir</button>
+    </div>
+
+  </main>
+</body>
+</html>

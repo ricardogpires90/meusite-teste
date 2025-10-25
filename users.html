@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Utilizadores — Troca de Conhecimentos</title>
+  <link rel="stylesheet" href="css/style.css"> <!--Global-->
+  <link rel="stylesheet" href="css/users.css"> <!-- CSS isolado do chat -->
+</head>
+<body class="users-page">
+
+  <!-- Menu de navegação fixo -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Troca<span>+</span></h1>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="perfil.html">Meu Perfil</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Saudação do utilizador (aparece apenas se houver login) -->
+  <div id="userGreeting" class="user-greeting"></div>
+
+  <!-- Cabeçalho da página -->
+  <header>
+    <h1>Utilizadores registados</h1>
+  </header>
+
+  <main>
+    <!-- Filtros -->
+    <div id="filtros">
+      <input type="text" id="filtroEnsina" placeholder="Filtrar por habilidade que ensina">
+      <input type="text" id="filtroAprende" placeholder="Filtrar por habilidade que quer aprender">
+      <button id="limparFiltro">Limpar filtros</button>
+    </div>
+
+    <!-- Lista de usuários -->
+    <div id="listaUsers" class="users-grid"></div>
+  </main>
+
+  <!-- Modal de Proposta / Cartão de utilizador -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content" id="modalContent">
+      <span id="fecharModal" class="close">&times;</span>
+
+      <!-- Cartão do utilizador -->
+      <div class="card-modal" id="cardModal">
+        <img id="fotoModal" src="img/avatars/default-avatar.png" alt="Foto do utilizador" class="modal-foto">
+        <h3 id="modalNickname">Nickname</h3>
+        <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+        <p><strong>Sexo:</strong> <span id="modalSexo"></span></p>
+        <p><strong>Ano Escolar / Curso:</strong> <span id="modalCurso"></span></p>
+        <p><strong>Média de Avaliações:</strong> <span id="modalAvaliacao"></span> ⭐</p>
+        <p><strong>Ensina:</strong> <span id="modalEnsina"></span></p>
+        <p><strong>Quer Aprender:</strong> <span id="modalAprende"></span></p>
+      </div>
+
+      <!-- Mensagem / proposta -->
+      <textarea id="msgUser" maxlength="200" placeholder="Escreve a tua proposta..."></textarea>
+      <button id="enviarProposta" class="btn-troca">Enviar proposta</button>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Desenvolvido com 💡 por RicardoPires</p>
+  </footer>
+
+  <!-- Menu hambúrguer -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  </script>
+
+  <!-- Remover link "Meu Perfil" se não estiver logado -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const userAtual = JSON.parse(localStorage.getItem("loggedInUser"));
+      const perfilLink = document.querySelector('ul.nav-links li a[href="perfil.html"]');
+      if (!userAtual && perfilLink) perfilLink.parentElement.remove();
+    });
+  </script>
+
+  <!-- Script principal dos utilizadores -->
+  <script src="js/users.js"></script>
+</body>
+</html>
